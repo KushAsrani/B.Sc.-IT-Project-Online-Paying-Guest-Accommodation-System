@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+    <div class="register">
+    <h2>User Registration</h2>
+    <form action="register.php" method="POST" onsubmit="return validateForm()">
+        <label>Full Name:</label>
+        <input type="text" name="username" placeholder="Full Name" required><br>
+        <label>E-mail:</label>
+        <input type="email" name="email" id="email" placeholder="Email" pattern="/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/" title="Please enter valid email address." required><br>
+        <span id="email-error" class="error-message"></span>
+        <label>Password:</label>
+        <input type="password" name="password" placeholder="Password" minlength="8" title="Password must be at least 8 characters long." required><br>
+        <label>Phone No.:</label>
+        <input type="tel" name="phone" placeholder="Phone Number" pattern="(\+91|91)?[789][0-9]{9}" title="Please enter mobile number in correct format." required><br>
+        <label>Gender:</label>
+        <select name="gender" id="gender" required>
+            <option value="">Select Gender</option>
+            <option id="male" value="male">Male</option>
+            <option id="female" value="female">Female</option>
+        </select><br><br>
+        <input type="submit" value="Register">
+    </form>
+    </div>
+
+    <script>
+    function validateForm() {
+        var emailInput = document.getElementById("email").value;
+        var emailError = document.getElementById("email-error");
+
+        if (!isValidEmail(emailInput)) {
+            emailError.textContent = "Invalid email address. Please enter valid email address.";
+            emailError.style.color = "red";
+            return false;
+        } else {
+            emailError.textContent = "";
+        }
+        return true;
+    }
+
+    function isValidEmail(email) {
+        var emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        return emailPattern.test(email);
+    }
+
+    document.getElementById("gender").addEventListener("change", function() {
+        this.style.color = "black";
+    });
+    </script>
+</body>
+</html>

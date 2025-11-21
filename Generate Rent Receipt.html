@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title></title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="generaterentreceipt.css">
+</head>
+<body>
+<header><b>Online Paying Guest Accommodation</b></header>
+
+<div class="topnav" id="myTopnav">
+  <div class="dropdown">
+    <a href="#" class="dropbtn">Buy &#9662;</a>
+    <div class="dropdown-content">
+      <table class="dropdowntable">
+        <tr>
+            <th>Properties in Mumbai</th>
+            <th>Featured collections</th>
+        </tr>
+        <tr>
+          <td><a href="Buy Flats.html">56K+ Flats</a></td>
+          <td><a href="Buy Owner Properties.html">12K+ Owner Properties</a></td>
+        </tr>
+        <tr>
+          <td><a href="Buy House and Villa.html">1K+ House and Villa</a></td>
+          <td><a href="Buy Verified Properties.html">4K+ Verified Properties</a></td>
+        </tr>
+    </table>
+    </div>
+  </div>
+  <div class="dropdown">
+    <a href="#" class="dropbtn">Rent &#9662;</a>
+    <div class="dropdown-content">
+      <table class="dropdowntable">
+        <tr>
+          <th>Properties in Mumbai</th>
+          <th>Featured collections</th>
+        <tr>
+          <td><a href="Rent Flats.html">56K+ Flats</a></td>
+          <td><a href="Rent Owner Properties.html">12K+ Owner Properties</a></td>
+        </tr>
+        <tr>
+          <td><a href="Rent House and Villa.html">1K+ House and Villa</a></td>
+          <td><a href="Rent Verified Properties.html">4K+ Verified Properties</a></td>
+        </tr>
+    </table>
+    </div>
+  </div>
+  <div class="dropdown">
+    <a href="#" class="dropbtn">Sell &#9662;</a>
+    <div class="dropdown-content">
+      <a href="Post Your Property.html">Post Property</a>
+      <a href="Sell or Rent Ad Packages.html">Sell/Rent Ad Packages</a>
+    </div>
+  </div>
+  <div class="dropdown">
+    <a href="#" class="dropbtn">Service &#9662;</a>
+    <div class="dropdown-content">
+      <a href="Rent Agreement.html">Rent Agreement</a>
+      <a href="Generate Rent Receipt.html">Generate Rent Receipt</a>
+      <a href="Movers and Packers.html">Movers and Packers</a>
+    </div>
+  </div>
+  <a href="Login.html">Login</a>
+  <a href="javascript:void(0);" style="font-size:15px;" class="icon" onclick="myFunction()">&#9776;</a>
+</div>
+
+<h2 style="text-align: center; margin-top: 50px;">Generate FREE Rent Receipts</h2>
+<p style="text-align: center; font-size: 18px;">Need rent receipts to claim HRA tax exemption? Generate it now instantly by simply filling in the details below. It's easy, quick, and hassle-free.</p>
+
+<div class="generaterentreceipt">
+  <form method="POST">
+    <h3>Rental Details:</h3>
+      <label for="amount">Rent Amount (Rs.):</label>
+      <input type="number" id="amount" name="amount" placeholder="Rent amount" minlength="1" maxlength="6" min="1000" title="Amount cannot be less than Rs. 1000" required>
+
+      <label for="name">Landlord name:</label>
+      <input type="text" id="name" name="name" placeholder="Landlord name" required>
+
+      <label for="pan">Landlord PAN (optional):</label>
+      <input type="text" id="pan" name="pan" placeholder="Landlord PAN (optional)" pattern="/[A-Z]{5}[0-9]{4}[A-Z]{1}/" title="Invalid PAN number format.">
+
+      <label for="address">Rented property address:</label>
+      <textarea name="address" placeholder="Rented property address" rows="4" cols="50" min="10" max="200" title="Address must be 10-200 characters." required></textarea><br><br>
+
+      <label for="startdate">Receipt start date(dd-mm-yyyy):</label>
+      <input type="date" id="startdate" name="startdate" placeholder="Receipt start date(dd-mm-yyyy)" required>
+
+      <label for="enddate">Receipt end date(dd-mm-yyyy):</label>
+      <input type="date" id="enddate" name="enddate" placeholder="Receipt end date(dd-mm-yyyy)" required>
+
+      <h3>Tenant Details:</h3>
+
+      <label for="name">Tenant name:</label>
+      <input type="text" id="name" name="name" placeholder="Tenant name" required>
+      
+      <label for="mobile" style="font-size: 15px;">Tenant mobile number:</label>
+      <div style="display: flex;">
+          <select id="countryCode" name="countryCode" style="width: auto; height: 40px; padding: 10px; border-radius: 5px; border: 1px solid #ccc; box-sizing: border-box; margin-top: 8px;">
+              <option value="+91">+91</option>
+          </select><br><br>
+          <input type="tel" id="mobile" name="mobile" placeholder="Tenant mobile number" pattern="[789][0-9]{9}" title="Please enter mobile number in correct format." style="flex: 1; margin-left: 10px; margin-top: 10px;" required>
+      </div><br>
+
+      <label for="email">Email to receive receipt PDF:</label>
+      <input type="email" id="email" name="email" placeholder="Email to receive receipt PDF" pattern="/^[a-zA-Z0-9. _-]+@[a-zA-Z0-9. -]+\. [a-zA-Z]{2,4}$/" title="Please enter valid email address." required><br><br>
+      
+      <input type="submit" value="Generate Receipt Now"><br>
+  </form>
+</div>
+
+<div style="border: 1px solid #f7f5f5; margin-top: 50px;">
+<h2 style="margin-left: 40px;">What is a Rent Receipt?</h2>
+<p style="margin-left: 40px; font-size: 18px;">Rent receipt is a document that acknowledges rent payment by a tenant to the landlord. A rent receipt generally includes the following information:</p>
+<ul style="font-size: 18px; margin-left: 40px;">
+  <li>Tenant's name</li>
+  <li>Landlord's name</li>
+  <li>Rent amount</li>
+  <li>Rent period </li>
+  <li>Date of payment</li>
+  <li>Rented property address</li>
+  <li>Mode of payment</li>
+  <li>Landlord's PAN (if the annual rent exceeds Rs 1 Lakh)</li>
+</ul>
+</div><br><br>
+
+<script>
+function myFunction() {
+  var x = document.getElementById("myTopnav");
+  if (x.className === "topnav") {
+    x.className += " responsive";
+  } else {
+    x.className = "topnav";
+  }
+}
+</script>
+
+<script>
+  document.getElementById("amount").addEventListener("input", function() {
+    if (this.value.length > this.maxLength) {
+        this.value = this.value.slice(0, this.maxLength);
+    }
+});
+
+document.getElementById("pan").addEventListener("input", function() {
+    var panRegex = /[A-Z]{5}[0-9]{4}[A-Z]{1}/;
+    var panInput = this.value.toUpperCase();
+    
+    if (!panRegex.test(panInput)) {
+        console.log("Invalid PAN number format");
+    }
+});
+</script>
+
+</body>
+</html>

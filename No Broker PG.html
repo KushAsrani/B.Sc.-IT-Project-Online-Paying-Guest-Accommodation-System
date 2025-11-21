@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<style>
+     body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f0f0f0;
+    }
+    .container {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    h3 {
+        text-align: left;
+        color: #333;
+        margin-bottom: 30px;
+    }
+    form {
+        margin-top: 20px;
+    }
+    label {
+        display: block;
+        margin-bottom: 5px;
+        color: #333;
+    }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="checkbox"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+    }
+    input[type="checkbox"] {
+        width: auto;
+        margin-bottom: 10px;
+        display: inline-block;
+    }
+    input[type="checkbox"] + label {
+        display: inline-block;
+        vertical-align: top;
+        margin-left: 5px;
+    }
+    input[type="submit"] {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        background-color: red;
+        color: #fff;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        font-size: 16px;
+    }
+    input[type="submit"]:hover {
+        background-color: red;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h3>No Broker Paying Guest Accommodation for Girls and Boys</h3>
+    <form id="phoneForm" action="nobrokerpg.php" method="POST">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" placeholder="Name" required>
+        
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="Email" pattern="/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/" required>
+        
+        <label for="mobile">Mobile Number:</label>
+        <div style="display: flex;">
+            <select id="countryCode" name="countryCode" style="width: auto; height: 40px; padding: 10px; border-radius: 5px; border: 1px solid #ccc; box-sizing: border-box; margin-top: 8px;">
+                <option value="+91">+91</option>
+            </select><br><br>
+            <input type="tel" id="mobile" name="mobile" placeholder="Mobile Number" pattern="[789][0-9]{9}" title="Please enter mobile number in correct format." required style="flex: 1; margin-left: 10px; margin-top: 10px;">
+        </div><br>
+        
+        <label>You are interested in:</label><br>
+        <input type="checkbox" id="singleRoom" name="roomType[]" value="Single Room With AC">
+        <label for="singleRoom">Single Room With AC (Rs. 20,000)</label><br><br>
+        
+        <input type="checkbox" id="twinSharing" name="roomType[]" value="Twin Sharing With AC">
+        <label for="twinSharing">Twin Sharing With AC (Rs. 13,000)</label><br><br>
+        
+        <input type="checkbox" id="tripleSharing" name="roomType[]" value="Triple Sharing">
+        <label for="tripleSharing">Triple Sharing (Rs. 8,000)</label><br><br>
+        
+        <input type="submit" value="Submit">
+    </form>
+</div>
+
+</body>
+</html>
